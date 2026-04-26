@@ -1,0 +1,37 @@
+lib/
+│
+├── main.dart
+│
+├── core/                # choses globales
+│   ├── constants/
+│   ├── theme/
+│   └── utils/
+│
+├── models/              # structure des données
+│   ├── user_model.dart
+│   ├── alert_model.dart
+│   └── health_data_model.dart
+│
+├── services/            # Firebase / API
+│   ├── auth_service.dart
+│   ├── firestore_service.dart
+│   └── notification_service.dart
+│
+├── providers/           # state management (Provider)
+│   ├── auth_provider.dart
+│   └── health_provider.dart
+│
+├── screens/             # UI (pages)
+│   ├── auth/
+│   │   ├── login.dart
+│   │   └── signup.dart
+│   │
+│   ├── dashboard/
+│   ├── history/
+│   ├── alerts/
+│   ├── profile/
+│   └── settings/
+│
+├── widgets/             # composants réutilisables
+│   ├── custom_button.dart
+│   └── health_card.dart

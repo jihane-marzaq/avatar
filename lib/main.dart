@@ -105,8 +105,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/pages/login_page.dart';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_application_1/screens/notifs/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -116,7 +116,7 @@ void main() async {
     anonKey:
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1naW50amdtZHJkanBtamdleXRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3NjA0NDQsImV4cCI6MjA5MTMzNjQ0NH0.I3dRB98Fw7xsSkgNPW226GGKxOXnLKN_SmlZoVuyYPw',
   );
-
+  await NotificationService().initialize();
   runApp(MyApp());
 }
 

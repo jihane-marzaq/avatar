@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/physio_data.dart';
 import '../models/predict_model.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_application_1/screens/notifs/notification_service.dart';
 
 class SupabaseService {
   final supabase = Supabase.instance.client;
@@ -91,6 +92,42 @@ class SupabaseService {
 
     if (response == null) return null;
     return UserModel.fromJson(response);
+  }
+
+  // Dans supabase_service.dart — ajoute en bas
+
+  // ← ajoute cet import
+
+  // Écouter les prédictions et déclencher les notifications
+  void startNotificationListener() {
+    predictionStream().listen((data) {
+      if (data.isEmpty) return;
+
+      final latest = data.first;
+      final status = latest['status_predict'] as String?;
+
+      print('🔔 Nouvelle prédiction reçue: $status');
+
+      // Convertir le status en score
+      // (adapte selon ce que tu stockes dans status_predict)
+      double score = _statusToScore(status);
+
+      // Déclencher la bonne notification
+      NotificationService().afficherSelonScore(score);
+    });
+  }
+
+  double _statusToScore(String? status) {
+    switch (status?.toLowerCase()) {
+      case 'critique':
+        return 0.90;
+      case 'alerte':
+        return 0.70;
+      case 'vigilance':
+        return 0.50;
+      default:
+        return 0.10; // normal
+    }
   }
 
   // 🔥 REALTIME STREAM PHYSIO
